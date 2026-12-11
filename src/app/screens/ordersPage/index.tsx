@@ -39,6 +39,10 @@ export default function OrdersPage() {
     });
 
     useEffect(() => {
+        if (!authMember) {
+            history.push("/");
+            return;
+        }
         const order = new OrderService();
 
         order
@@ -64,14 +68,14 @@ export default function OrdersPage() {
             })
             .then((data) => setFinishedOrder(data))
             .catch((err) => console.log(err));
-    }, [orderInquiry, orderBuilder]);
+    }, [orderInquiry, orderBuilder, authMember]);
 
     /** HANDLERS **/
     const handleChange = (e: SyntheticEvent, newValue: string) => {
         setValue(newValue);
     };
 
-    if (!authMember) history.push("/");
+    if (!authMember) return null;
     return (
         <div className={"order-page"}>
             <Container className="order-container">

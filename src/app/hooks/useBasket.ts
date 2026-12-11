@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CartItem } from "../../lib/types/search";
-import { on } from "events";
 
 const useBasket = () => {
     const cartJson: string | null = localStorage.getItem("cartData");

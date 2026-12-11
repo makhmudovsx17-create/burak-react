@@ -5,7 +5,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrievePausedOrders } from "./selector";
+import { retrieveProcessOrders } from "./selector";
 import { Messages, serverApi } from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
@@ -17,7 +17,7 @@ import { sweetErrorHandling } from "../../../lib/sweetAlert";
 
 /** REDUX SLICE & SELECTOR **/
 const processOrdersRetriever = createSelector(
-    retrievePausedOrders,
+    retrieveProcessOrders,
     (processOrders) => ({ processOrders }),
 );
 
@@ -35,7 +35,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
     const finishOrderHandler = async (e: T) => {
         try {
             if (!authMember) throw new Error(Messages.error2);
-            const orderId = e.target.value;
+            const orderId = e.currentTarget.value;
             const input: OrderUpdateInput = {
                 orderId: orderId,
                 orderStatus: OrderStatus.FINISH,
@@ -64,12 +64,13 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                         <Box key={order._id} className={"order-main-box"}>
                             <Box className={"order-box-scroll"}>
                                 {order?.orderItems?.map((item: OrderItem) => {
-                                    const product: Product =
-                                        order.productData.filter(
+                                    const product: Product | undefined =
+                                        order.productData?.find(
                                             (ele: Product) =>
                                                 item.productId === ele._id,
-                                        )[0];
-                                    const imagePath = `${serverApi}/${product.productImages[0]}`;
+                                        );
+                                    if (!product) return null;
+                                    const imagePath = `${serverApi}/${product.productImages?.[0]}`;
                                     return (
                                         <Box
                                             key={item._id}
@@ -132,7 +133,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                                     <p>${order.orderTotal}</p>
                                 </Box>
                                 <p className={"data-compl"}>
-                                    {moment().format("YY-MM-DD HH:mm")}
+                                    {moment(order.updatedAt).format("YY-MM-DD HH:mm")}
                                 </p>
                                 <Button
                                     value={order._id}
@@ -147,8 +148,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                     );
                 })}
 
-                {!processOrders ||
-                    (processOrders.length === 0 && (
+                {(!processOrders || processOrders.length === 0) && (
                         <Box
                             sx={{
                                 display: "flex",
@@ -162,7 +162,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                                 alt={"no orders"}
                             />
                         </Box>
-                    ))}
+                    )}
             </Stack>
         </TabPanel>
     );

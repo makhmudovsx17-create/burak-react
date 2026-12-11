@@ -30,7 +30,7 @@
 
 .homepage .static-frame .info .static-box .static-num {
     text-align: center;
-    font-family: Poppins;
+    font-family: "Poppins";
     font-size: 54px;
     font-style: normal;
     font-weight: 600;
@@ -40,7 +40,7 @@
 
 .homepage .static-frame .info .static-box .static-text {
     text-align: center;
-    font-family: Poppins;
+    font-family: "Poppins";
     font-size: 20px;
     font-style: normal;
     font-weight: 500;

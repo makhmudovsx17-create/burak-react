@@ -31,23 +31,31 @@ export function Settings() {
     /** HANDLER  **/
 
     const memberNickHandler = (e: T) => {
-        memberUpdateInput.memberNick = e.target.value;
-        setMemberUpdateInput({ ...memberUpdateInput });
+        setMemberUpdateInput({
+            ...memberUpdateInput,
+            memberNick: e.target.value,
+        });
     };
 
     const memberPhoneHandler = (e: T) => {
-        memberUpdateInput.memberPhone = e.target.value;
-        setMemberUpdateInput({ ...memberUpdateInput });
+        setMemberUpdateInput({
+            ...memberUpdateInput,
+            memberPhone: e.target.value,
+        });
     };
 
     const memberAddresskHandler = (e: T) => {
-        memberUpdateInput.memberAddress = e.target.value;
-        setMemberUpdateInput({ ...memberUpdateInput });
+        setMemberUpdateInput({
+            ...memberUpdateInput,
+            memberAddress: e.target.value,
+        });
     };
 
     const memberDescriptionHandler = (e: T) => {
-        memberUpdateInput.memberDesc = e.target.value;
-        setMemberUpdateInput({ ...memberUpdateInput });
+        setMemberUpdateInput({
+            ...memberUpdateInput,
+            memberDesc: e.target.value,
+        });
     };
 
     const handleSubmitButton = async () => {
@@ -74,19 +82,16 @@ export function Settings() {
     };
 
     const handleImageViewer = (e: T) => {
-        const file = e.target.files[0];
-        console.log("file:", file);
+        const file = e.target.files?.[0];
+        if (!file) return;
         const fileType = file.type,
             validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
 
         if (!validateImageTypes.includes(fileType)) {
             sweetErrorHandling(Messages.error5).then();
         } else {
-            if (file) {
-                memberUpdateInput.memberImage = file;
-                setMemberUpdateInput({ ...memberUpdateInput });
-                setMemberImage(URL.createObjectURL(file));
-            }
+            setMemberUpdateInput({ ...memberUpdateInput, memberImage: file });
+            setMemberImage(URL.createObjectURL(file));
         }
     };
 

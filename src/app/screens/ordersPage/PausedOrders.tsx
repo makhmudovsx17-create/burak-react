@@ -34,7 +34,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
     const deleteOrderHandler = async (e: T) => {
         try {
             if (!authMember) throw new Error(Messages.error2);
-            const orderId = e.target.value;
+            const orderId = e.currentTarget.value;
             const input: OrderUpdateInput = {
                 orderId: orderId,
                 orderStatus: OrderStatus.DELETE,
@@ -59,7 +59,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
             if (!authMember) throw new Error(Messages.error2);
             // PAYMENT PROCESS
 
-            const orderId = e.target.value;
+            const orderId = e.currentTarget.value;
             const input: OrderUpdateInput = {
                 orderId: orderId,
                 orderStatus: OrderStatus.PROCESS,
@@ -88,12 +88,13 @@ export default function PausedOrders(props: PausedOrdersProps) {
                         <Box key={order._id} className={"order-main-box"}>
                             <Box className={"order-box-scroll"}>
                                 {order?.orderItems?.map((item: OrderItem) => {
-                                    const product: Product =
-                                        order.productData.filter(
+                                    const product: Product | undefined =
+                                        order.productData?.find(
                                             (ele: Product) =>
                                                 item.productId === ele._id,
-                                        )[0];
-                                    const imagePath = `${serverApi}/${product.productImages[0]}`;
+                                        );
+                                    if (!product) return null;
+                                    const imagePath = `${serverApi}/${product.productImages?.[0]}`;
                                     return (
                                         <Box
                                             key={item._id}
@@ -177,8 +178,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                     );
                 })}
 
-                {!pausedOrders ||
-                    (pausedOrders.length === 0 && (
+                {(!pausedOrders || pausedOrders.length === 0) && (
                         <Box
                             sx={{
                                 display: "flex",
@@ -192,7 +192,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                                 alt={"no orders"}
                             />
                         </Box>
-                    ))}
+                    )}
             </Stack>
         </TabPanel>
     );
